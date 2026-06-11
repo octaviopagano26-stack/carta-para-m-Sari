@@ -1,0 +1,140 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(#090909,#25001d);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Dancing Script,cursive;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.mensaje{
+    margin-bottom:30px;
+}
+
+.heart{
+  position: relative;
+    width:80px;
+    height:80px;
+    background:#ff2d55;
+    margin:40px auto;
+    transform:rotate(-45deg);
+    animation:latido 1s infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:80px;
+    height:80px;
+    background:#ff2d55;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-40px;
+    left:0px;
+}
+
+.heart::after{
+    top:0px;
+    left:40px;
+}
+
+@keyframes latido{
+    0%,100%{
+        transform:rotate(-45deg) scale(1);
+    }
+
+    50%{
+        transform:rotate(-45deg) scale(1.15);
+    }
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+    background-color: #c8a2ff;
+    color:white;
+    transition: 0.3s;
+}
+
+.oculto{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+    color:#ffb3c7;
+}
+#carta {
+  display:none;
+  margin-top: 20px;
+  animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 20% 100%,
+            rgba(0, 180, 255, 0.35) 0%,
+            transparent 35%),
+
+        radial-gradient(circle at 50% 100%,
+            rgba(120, 100, 255, 0.30) 0%,
+            transparent 40%),
+
+        radial-gradient(circle at 80% 100%,
+            rgba(0, 255, 200, 0.25) 0%,
+            transparent 35%);
+
+    filter: blur(80px);
+}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+    display:inline-block;
+}
